@@ -10,6 +10,8 @@ ENTRY = """TILLY TAPE-LOCK: same girl always.
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= 1000:
+        raise ValueError(f"entry must be 1-1000 characters, got {len(ENTRY)}")
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(ENTRY, encoding="utf-8")
